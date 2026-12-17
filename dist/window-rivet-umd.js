@@ -1,6 +1,6 @@
 /**!
  * @cidekar/window-rivet version 1.0.0
- * Copyright 2019 Cidekar, LLC
+ * Copyright 2026 Cidekar, LLC
  * @license Released under the Apache-2.0 license.
  */
 (function (global, factory) {
@@ -200,7 +200,19 @@
                                 log("[Window-rivet " + _this.componentType + " Component] Specify an exact receiver origin, the configuration requires an update! Failing to specify an exact target origin exposes your application to a XSS attack vector.");
                             }
                             log(event);
-                            _this.emit(event.data.event, event);
+                            // A page with more than one component instance binds a
+                            // 'message' listener per instance, so the browser delivers
+                            // the same MessageEvent to each one and every instance
+                            // re-emits it. Tag the shared event so a given event name
+                            // re-emits once per message. Object.create(null) keeps event
+                            // names like 'constructor' from matching inherited keys.
+                            var name = event.data.event;
+                            var emitted = event._rivetEmitted || (event._rivetEmitted = Object.create(null));
+                            if (emitted[name]) {
+                                return;
+                            }
+                            emitted[name] = true;
+                            _this.emit(name, event);
                         }
                     } catch (e) {
                         log(e);
@@ -328,7 +340,12 @@
                 var concerns = {
                     origin: {
                         validator: function () {
-                            // Origin for dispatcher or receiver not provided 
+                            // No configuration passed: treat as origins not provided
+                            // (boot() may be called with no argument).
+                            if (!configuration) {
+                                return false;
+                            }
+                            // Origin for dispatcher or receiver not provided
                             if (!configuration.dispatcherOrigin && !configuration.receiverOrigin) {
                                 return false;
                             }
@@ -341,10 +358,8 @@
                         message: 'Always specify an exact target origin, not *. Please update your configuration to fix this security issue.'
                     }
                 };
-                for (var _i = 0, _a = Object.entries(concerns); _i < _a.length; _i++) {
-                    var _b = _a[_i],
-                        key = _b[0],
-                        value = _b[1];
+                for (var _i = 0, _a = Object.values(concerns); _i < _a.length; _i++) {
+                    var value = _a[_i];
                     if (!value.validator()) {
                         window.console.warn("[@cidekar/window-rivet] " + value.message);
                     }

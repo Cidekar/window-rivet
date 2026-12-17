@@ -31,15 +31,20 @@ export class Kernel extends Configuration implements AbstractKernel{
         const concerns = {
             origin: {
                 validator: () => {
-                    
-                    // Origin for dispatcher or receiver not provided 
+
+                    // No configuration passed: treat as origins not provided
+                    // (boot() may be called with no argument).
+                    if (!configuration){
+                        return false
+                    }
+                    // Origin for dispatcher or receiver not provided
                     if (!configuration.dispatcherOrigin && !configuration.receiverOrigin){
                         return false
                     }
                     // Origin for dispatcher or receiver wildcard
                     if (configuration.dispatcherOrigin && configuration.dispatcherOrigin.toString() === '*' || configuration.receiverOrigin && configuration.receiverOrigin.toString() === '*' ) {
                         return false
-                    } 
+                    }
                     return true
                 },
                 message: 'Always specify an exact target origin, not *. Please update your configuration to fix this security issue.'

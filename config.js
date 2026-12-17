@@ -35,7 +35,9 @@ const plugins = [
         exclude: 'node_modules/**'
     }),
     eslint({
-        configFile: 'eslint.config'
+        configFile: 'eslint.config',
+        useEslintrc: false,
+        throwOnError: true
     }),
     cleanup()
 ]

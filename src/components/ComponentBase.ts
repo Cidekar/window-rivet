@@ -75,7 +75,21 @@ export class ComponentBase implements AbstractComponentBase {
                         LOGGER.log(`[Window-rivet ${this.componentType} Component] Specify an exact receiver origin, the configuration requires an update! Failing to specify an exact target origin exposes your application to a XSS attack vector.`)
                     }
                     LOGGER.log(event)
-                    this.emit(event.data.event, event)
+
+                    // A page with more than one component instance binds a
+                    // 'message' listener per instance, so the browser delivers
+                    // the same MessageEvent to each one and every instance
+                    // re-emits it. Tag the shared event so a given event name
+                    // re-emits once per message. Object.create(null) keeps event
+                    // names like 'constructor' from matching inherited keys.
+                    const name = event.data.event
+                    const emitted = event._rivetEmitted || (event._rivetEmitted = Object.create(null))
+                    if (emitted[name]) {
+                        return
+                    }
+                    emitted[name] = true
+
+                    this.emit(name, event)
                 }
             } catch (e) {
                 LOGGER.log(e)

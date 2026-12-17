@@ -135,6 +135,8 @@ Window Rivet is compiled for use in the browser and Node. To find the right vers
 - Authorized messages are synchronously dispatched to the Window firing a callback function with the message from the Dispatcher.
 - The Receiver sends a reply to the Dispatcher with a serialized message.
 
+Multiple component instances may share one page. Each message fires a listener once, regardless of how many instances are mounted.
+
 #### Documentation
 View our documentation by running the TypeDoc generator:
 

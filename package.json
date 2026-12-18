@@ -1,6 +1,6 @@
 {
     "name": "@cidekar/window-rivet",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Window Rivet is a zero-dependency module for transparent bidirectional communication across origins by fastening separate domains together using the Window object.",
     "main": "dist/window-rivet.js",
     "browser": "dist/window-rivet-umd.js",

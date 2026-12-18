@@ -40,9 +40,9 @@ interface Get {
 
 interface List {
     /**
-    * List ALL configuration options from the Store cache.
+    * List configuration options from the Store, by vault key.
     */
-    (): object | [] | string;
+    (vaultKey?: string): object | [] | string;
 }
 
 interface Set {

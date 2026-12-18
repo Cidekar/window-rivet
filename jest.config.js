@@ -2,6 +2,9 @@
 // https://jestjs.io/docs/en/configuration.html
 
 module.exports = {
+  // Only discover tests in this package's tests dir, not nested worktrees.
+  roots: ["<rootDir>/tests"],
+
   // All imported modules in your tests should be mocked automatically
   // automock: false,
 

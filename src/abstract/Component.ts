@@ -1,3 +1,5 @@
+export type RivetListener = (event: Event) => void
+
 export abstract class AbstractComponentBase {
 
     /**
@@ -49,7 +51,7 @@ export abstract class AbstractComponentBase {
      * Listen for messages from expected targets by event name. The internal callback 
      * is invoked on communication delivery.
      */
-    abstract listen(eventType: string, callback: Function  ) 
+    abstract listen(eventType: string, callback: RivetListener)
     
     /**
     * Validate the shape of the received message by type event.

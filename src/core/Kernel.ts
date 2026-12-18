@@ -51,7 +51,7 @@ export class Kernel extends Configuration implements AbstractKernel{
             }
         }
 
-        for (let value of Object.values(concerns)) {
+        for (const value of Object.values(concerns)) {
             if(!value.validator()){
                 window.console.warn(`[@cidekar/window-rivet] ${value.message}`)
             }

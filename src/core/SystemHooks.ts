@@ -1,6 +1,8 @@
 import { Configuration } from './Configuration'
 import * as LOGGER from './logger'
 
+type HookCallback = (...args: unknown[]) => void
+
 export class SystemHooks {
 
     static bind = (): void => {
@@ -46,7 +48,7 @@ export class SystemHooks {
     /**
      * Enter and record a hook related event into the system store.
      */
-    static register = (name: string, callback: Function = null, lifecycle = 'register'): void => {
+    static register = (name: string, callback: HookCallback = null, lifecycle = 'register'): void => {
         try {
             const hook = Configuration.listConfiguration('hooks')[name]
 
@@ -60,7 +62,7 @@ export class SystemHooks {
                 }
                 Configuration.putConfiguration('hooks', hook)
             } else if (typeof hook != 'undefined') {
-                hook.callback = callback,
+                hook.callback = callback
                 hook.lifecycle = lifecycle
                 hook.lineage = hook.lineage.concat([lifecycle])
             }

@@ -1,12 +1,7 @@
-import { AbstractComponentBase } from '../abstract/Component'
+import { AbstractComponentBase, RivetListener } from '../abstract/Component'
 import { SystemHooks } from '../core/SystemHooks'
 import { Configuration } from '../core/Configuration'
 import * as LOGGER from '../core/logger'
-
-interface MessageEvent {
-    data: any,
-    origin: string
-}
 
 export class ComponentBase implements AbstractComponentBase {
 
@@ -51,7 +46,7 @@ export class ComponentBase implements AbstractComponentBase {
         this.listen('message', this.handler)
     }
 
-    listen = (eventType: string, callback: Function): void => {
+    listen = (eventType: string, callback: RivetListener): void => {
         
         try {
             window.addEventListener(eventType, callback)
@@ -158,7 +153,7 @@ export class ComponentBase implements AbstractComponentBase {
             isTrusted = true
         }
 
-        if (typeof originWhitelist === 'object') {
+        if (Array.isArray(originWhitelist)) {
             for (let i = 0; i < originWhitelist.length; i++) {
                 if (originWhitelist[i] === origin) {
                     isTrusted = true

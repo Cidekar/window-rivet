@@ -22,7 +22,7 @@ const input = 'src/platform/web/entry-web.js'
 
 function plugins() {
     return [
-        typescript({ target: 'es5' }),
+        typescript({ target: 'es5', outDir: './dist', declaration: false }),
         replace({
             preventAssignment: true,
             'process.env.NODE_ENV': '"production"',

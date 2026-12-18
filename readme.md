@@ -2,8 +2,38 @@
 
 <p align="center"><img src="https://img.shields.io/badge/License-Apache%202.0-brightgreen">&nbsp;<img src="https://img.shields.io/badge/npm-latest-blue.svg?maxAge=2592000"></p>
 
-## Introduction
-Window Rivet is a zero-dependency module for transparent bidirectional communication across origins by fastening separate domains together using the Window object.
+# Window Rivet
+
+Window Rivet is a zero-dependency library for cross-origin messaging between windows. It wraps the browser's postMessage API in a simple dispatcher/receiver model where one window dispatches an event, another listens for it, and an origin whitelist determines which senders are trusted. As the name suggests, it rivets two separate domains together through a single trusted channel.
+
+## Install
+
+    npm install @cidekar/window-rivet
+
+## Develop
+
+    npm install
+    npm run build    # bundle to dist/
+    npm test         # jest
+    npm run lint     # eslint src
+
+## How it works: the postMessage API
+
+Browsers block two pages from different sites from reading each other's code. If your page opens an iframe or popup from another domain, neither side can touch the other's variables or functions. This is the browser's Same-Origin Policy, and it protects users.
+
+So the two pages need a safe way to talk. The browser gives one: `postMessage`. One page sends a message. The other page listens for a `message` event and reads it. Each message carries the sender's address (its `origin`), so the receiver can decide whom to trust.
+
+Window Rivet wraps this. You `boot` a receiver with a list of trusted origins, then `dispatch` events to a target.
+
+### Trusting origins
+
+The `dispatcherOrigin` whitelist decides which senders Rivet accepts. A message from any other origin is dropped before your handler runs.
+
+    rivet.boot({ dispatcherOrigin: ['https://app.example.com'] }); // exact match
+    rivet.boot({ dispatcherOrigin: '*' });   // trusts EVERY origin — avoid
+    rivet.boot({ dispatcherOrigin: ['*'] }); // matches NOTHING — not a wildcard
+
+Only the bare string `'*'` is a wildcard. An array `['*']` is an exact-match list, so it matches no real origin. Always set an exact origin in production.
 
 ## Documentation
 ### Usage
@@ -100,8 +130,8 @@ Window Rivet is compiled for use in the browser and Node. To find the right vers
 ### Configuration
 | Name              | Argument  |  Default    | Description   |                                  
 | ----------------- | --------  | ---------- | ------------- |
-| Dispatcher Origin | ```dispatcherOrigin``` | ```["*"]```| The origin of Dispatcher component. |
-| Receiver Origin   | ```receiverOrigin```   | ```["*"]```| The origin of Receiver component.   |
+| Dispatcher Origin | ```dispatcherOrigin``` | ```[]```| Whitelist of trusted Dispatcher origins. Use an exact origin such as ```['https://app.example.com']```. The bare string ```'*'``` trusts every origin; the array ```['*']``` is an exact-match list and matches no real origin. |
+| Receiver Origin   | ```receiverOrigin```   | ```[]```| Whitelist of trusted Receiver origins. Use an exact origin. The bare string ```'*'``` trusts every origin; the array ```['*']``` matches no real origin. |
 | Warning Origin    |  ```warningOrigin```   | ```true``` | Display configuration waring in console  |
 | Silent            | ```silent```           | ```false``` | Display all cross-origin communication between Window objects in console.       |
 
@@ -141,9 +171,9 @@ Multiple component instances may share one page. Each message fires a listener o
 View our documentation by running the TypeDoc generator:
 
 ```bash
-    $ yarn docs
+    $ npm run docs
 ```       
 ## License
-Copyright 2019 Cidekar, LLC. All rights reserved.
+Copyright 2026 Cidekar, LLC. All rights reserved.
 
 [Apache License 2.0](./license.md)

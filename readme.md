@@ -1,6 +1,6 @@
 <p align="center"><img src="https://user-images.githubusercontent.com/4164072/69190577-ad0c9a80-0aee-11ea-923e-b90f28883be9.png" width="540" height="325"></p>
 
-<p align="center"><img src="https://img.shields.io/badge/License-Apache%202.0-brightgreen">&nbsp;<img src="https://img.shields.io/badge/npm-latest-blue.svg?maxAge=2592000"></p>
+<p align="center"><a href="https://github.com/cidekar/window-rivet/actions/workflows/ci.yml"><img src="https://github.com/cidekar/window-rivet/actions/workflows/ci.yml/badge.svg"></a>&nbsp;<img src="https://img.shields.io/badge/License-Apache%202.0-brightgreen">&nbsp;<img src="https://img.shields.io/badge/npm-latest-blue.svg?maxAge=2592000"></p>
 
 # Window Rivet
 

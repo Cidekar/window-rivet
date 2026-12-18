@@ -40,17 +40,17 @@ function plugins() {
 export default [
     {
         input,
-        output: { file: `dist/${name}-umd.js`, format: 'umd', name: 'rivet', banner, sourcemap: 'inline' },
+        output: { file: `dist/${name}-umd.js`, format: 'umd', name: 'rivet', banner, sourcemap: true },
         plugins: plugins(),
     },
     {
         input,
-        output: { file: `dist/${name}-umd-min.js`, format: 'umd', name: 'rivet', banner, sourcemap: 'inline' },
+        output: { file: `dist/${name}-umd-min.js`, format: 'umd', name: 'rivet', banner, sourcemap: false },
         plugins: plugins().concat([terser({ compress: { drop_console: true }, format: { comments: /@preserve|@license|@cc_on/i } })]),
     },
     {
         input,
-        output: { file: `dist/${name}-es.js`, format: 'es', banner, sourcemap: 'inline' },
+        output: { file: `dist/${name}-es.js`, format: 'es', banner, sourcemap: true },
         plugins: plugins(),
     },
 ]
